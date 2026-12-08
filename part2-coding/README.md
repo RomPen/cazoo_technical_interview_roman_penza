@@ -8,18 +8,20 @@ Detect KNMI heatwaves and coldwaves at De Bilt (station `260_T_a`) from 2003 onw
 
 ## Quickstart
 
-Requires [uv](https://docs.astral.sh/uv/) and Java 17 or 21 (for Spark).
+Requires [uv](https://docs.astral.sh/uv/) and Java 17 or 21 (for Spark). Run from the repo root.
 
 ```sh
-cd part2-coding
-uv sync
-# download the KNMI Parquet file from the link in the assessment into data/
+make sync
+# download the KNMI Parquet file from the link in the assessment into part2-coding/data/
 make check
 ```
 
 ## Common commands
 
+Run `make` targets from the repo root, and `uv` commands from `part2-coding/`.
+
 ```sh
+make sync        # install dependencies
 make test        # run tests
 make lint        # check linting and formatting
 make format      # apply lint fixes and formatting
