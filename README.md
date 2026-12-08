@@ -11,13 +11,22 @@ Two parts, in two folders:
 
 ## Quickstart
 
-See [`part2-coding/README.md`](part2-coding/README.md). In short:
+See [`part2-coding/README.md`](part2-coding/README.md). In short, from the repo root:
 
 ```sh
-cd part2-coding
-uv sync
-make check
+make sync        # install dependencies
+make test        # run tests
+make lint        # check linting and formatting
+make format      # apply lint fixes and formatting
+make typecheck   # type check with mypy
+make check       # lint, type check and test
 ```
+
+The root `Makefile` delegates to `part2-coding/`, so the same targets also work from there.
+
+## Contributing
+
+Every change goes through a feature branch and a pull request into `main`.
 
 ## Submission
 

@@ -16,6 +16,7 @@ Act as a pair programmer and sparring partner, not a solution generator. The can
 - Report real command output. Never call something correct or passing without having run it.
 - Point out flaws in the candidate's ideas directly, and state assumptions rather than hiding them.
 - After each meaningful piece of AI-assisted work, suggest a one-line entry for `AI_USAGE.md` (what was handed over, what was kept or changed, how it was checked).
+- Every change goes through a feature branch and a pull request into `main`. Never commit or push directly to `main`. Branch from an up-to-date `main` and name branches by type, e.g. `feat/...`, `fix/...`, `docs/...`, `chore/...`.
 - Do not commit unless asked.
 
 ## Part 1: Architecture (`part1-architecture/`)
@@ -55,8 +56,11 @@ Deliverables: a PySpark application, a README quickstart, a Docker-ised setup, a
 - Docker is not installed locally. Raise it before writing the Dockerfile.
 - CI is GitHub Actions (`.github/workflows/ci.yml`) running `make check` in `part2-coding/`. Cazoo uses Azure DevOps, which is worth mentioning in the interview.
 
-| Command (run in `part2-coding/`) | Purpose |
+Run these from the repo root (the root `Makefile` delegates to `part2-coding/`) or from `part2-coding/` directly.
+
+| Command | Purpose |
 |---|---|
+| `make sync` | Install dependencies with uv (root only) |
 | `make test` | Run pytest |
 | `make lint` | Check linting and formatting |
 | `make format` | Apply lint fixes and formatting |
