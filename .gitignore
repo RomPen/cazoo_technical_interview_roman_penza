@@ -1,0 +1,39 @@
+# VSCode
+.vscode
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.mypy_cache
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Local data (remove these rules if the submission must include data)
+part2-coding/data/*
+!part2-coding/data/.gitkeep
+
+# The assessment brief is Cazoo's document; keep it out of the public repo
+docs/senior-data-engineer-assessment.pdf
+
+# Draw.io backups
+*.drawio.bkp
+*.drawio.dtmp
+
+# Secrets
+.env
+.env.*
+
+# OS
+.DS_Store
