@@ -8,9 +8,6 @@ on:
 jobs:
   part2-check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: part2-coding
     steps:
       - uses: actions/checkout@v4
 
@@ -21,6 +18,6 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
 
-      - run: uv sync --locked
+      - run: uv --directory part2-coding sync --locked
 
       - run: make check

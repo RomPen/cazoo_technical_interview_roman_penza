@@ -1,10 +1,23 @@
 .PHONY: sync test lint format typecheck check
 
-# Part 2 lives in its own uv project; these targets run there.
-PART2 := part2-coding
+# Part 2 is its own uv project; --directory runs each command from inside it.
+UV := uv --directory part2-coding
 
 sync:
-	cd $(PART2) && uv sync
+	$(UV) sync
 
-test lint format typecheck check:
-	$(MAKE) -C $(PART2) $@
+test:
+	$(UV) run pytest
+
+lint:
+	$(UV) run ruff check .
+	$(UV) run ruff format --check .
+
+format:
+	$(UV) run ruff check --fix .
+	$(UV) run ruff format .
+
+typecheck:
+	$(UV) run mypy
+
+check: lint typecheck test

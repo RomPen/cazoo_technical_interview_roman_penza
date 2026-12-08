@@ -22,7 +22,7 @@ make typecheck   # type check with mypy
 make check       # lint, type check and test
 ```
 
-The root `Makefile` delegates to `part2-coding/`, so the same targets also work from there.
+The `Makefile` runs each command inside `part2-coding/`, which is its own uv project.
 
 ## Contributing
 

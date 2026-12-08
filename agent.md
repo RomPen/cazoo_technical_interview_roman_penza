@@ -54,13 +54,13 @@ Deliverables: a PySpark application, a README quickstart, a Docker-ised setup, a
 - Python 3.13, managed with `uv` from `part2-coding/`. Use `uv add <package>` for approved dependencies.
 - PySpark 4.3 runs locally on Java 21.
 - Docker is not installed locally. Raise it before writing the Dockerfile.
-- CI is GitHub Actions (`.github/workflows/ci.yml`) running `make check` in `part2-coding/`. Cazoo uses Azure DevOps, which is worth mentioning in the interview.
+- CI is GitHub Actions (`.github/workflows/ci.yml`) running `make check` from the repo root. Cazoo uses Azure DevOps, which is worth mentioning in the interview.
 
-Run these from the repo root (the root `Makefile` delegates to `part2-coding/`) or from `part2-coding/` directly.
+Run these from the repo root. The `Makefile` runs each command inside `part2-coding/` with `uv --directory`.
 
 | Command | Purpose |
 |---|---|
-| `make sync` | Install dependencies with uv (root only) |
+| `make sync` | Install dependencies with uv |
 | `make test` | Run pytest |
 | `make lint` | Check linting and formatting |
 | `make format` | Apply lint fixes and formatting |
