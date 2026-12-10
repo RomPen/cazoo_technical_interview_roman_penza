@@ -19,6 +19,8 @@ away, and how the result was checked. Keep it short and honest; the interviewers
 | 2026-12-10 | Part 2 | Write the daily aggregation and its tests | Kept after review | Checked against the real file: 37.5 °C on 25 July 2019 matches the De Bilt record |
 | 2026-12-10 | Part 2 | Write the heatwave and coldwave detection and its boundary tests | Kept after review; thresholds and inclusive or exclusive boundaries follow KNMI's definitions | Compared the output with KNMI's published lists for De Bilt: all 13 heatwaves since 2003 and the 2012 coldwave match exactly; `make check` passes |
 | 2026-12-10 | Part 2 | Write validation, the `heatwaves` command, the Streamlit dashboard, Docker and the README | Chose Streamlit for local review and Colima for Docker. Constrained pandas below 3 after PySpark warned about it, and cut the image from 8 GB to 2 GB by keeping uv's cache out of it | Ran the pipeline locally and in Docker and compared the CSVs (identical); health-checked the dashboard locally and in Docker; `make check` passes |
+| 2026-12-10 | Part 2 | Add `make help`, and turn the KNMI comparison into an integration test that downloads KNMI's lists live | I asked for the integration label, the skip-with-warning behaviour and keeping it out of CI. After my own machine failed on HTTPS certificates, I had it verify with `certifi` so others need no setup | Ran it against KNMI's live site with system certificates disabled (passes) and checked plain `urllib` fails in the same setup; parser has offline unit tests |
+| 2026-12-10 | Part 1 | Turn the Lakebase cost from "to confirm" into an estimate, and export the note to PDF | Kept as an estimate: compute uses Databricks' published rate of 0.213 DBU per CU-hour; the sync pipeline's DBU usage is not published, so it is a labelled assumption | Rates read from Microsoft's Azure Databricks pricing page and the Azure Retail Prices API; checked each PDF page as an image (diagram page plus two pages of note) |
 
 ## How I checked the result overall
 
@@ -29,5 +31,8 @@ away, and how the result was checked. Keep it short and honest; the interviewers
   5 days, a missing day, the midnight reading), so each expected answer can be checked by reading it.
 - **Real output only:** results were taken from commands actually run (`make check`, the pipeline
   locally and in Docker), never assumed.
-- **Claims about Azure and Databricks** in Part 1 were checked against current documentation, and
-  unverified figures are marked "to confirm" rather than estimated.
+- **Claims about Azure and Databricks** in Part 1 were checked against current documentation.
+  Where a figure is not published (the Lakebase sync pipeline's DBU usage, the DBUs per D4ds v5
+  VM), the cost table says it is an assumption.
+- **Live comparison:** `make integration` reruns the whole pipeline and compares its CSVs with
+  KNMI's website as it is today.

@@ -104,4 +104,5 @@ WhatsApp, the similar-cars comparison, a cache) goes on the "later" list.
 ## Layout
 
 - `design-note.md`: the note (two pages max)
+- `design-note.pdf`: the version to send: the diagram on a landscape page, then the note on two A4 pages
 - `diagram/`: draw.io or Excalidraw source plus an exported image
