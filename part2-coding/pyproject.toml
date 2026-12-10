@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "pyspark>=4",
+    "streamlit>=1.68.0",
 ]
 
 [project.scripts]
@@ -25,6 +26,10 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.uv]
+# Streamlit pulls in pandas; PySpark 4 warns that it does not yet fully support pandas 3.
+constraint-dependencies = ["pandas<3"]
 
 [tool.ruff]
 line-length = 100
