@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1388 494" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Raw events feed two paths; the portal path streams into Lakebase">
+<defs>
+<marker id="arrow-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker>
+<marker id="arrow-focus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fde"/></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b6bac1"/></marker>
+</defs>
+<rect width="1388" height="494" fill="#ffffff"/>
+<text x="24" y="40" font-size="17" font-weight="600" fill="#1f2328">Raw events feed two paths; the portal path streams into Lakebase</text>
+<text x="24" y="104" font-size="12" font-weight="600" fill="#57606a">Ingestion</text>
+<rect x="720" y="92" width="644" height="156" rx="10" fill="#eef4fd" stroke="#2f6fde" stroke-width="1.25"/>
+<text x="736" y="236" font-size="12" font-weight="600" fill="#2f6fde">Portal path: streaming</text>
+<rect x="720" y="264" width="336" height="156" rx="10" fill="#f6f7f8" stroke="#b6bac1" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="736" y="408" font-size="12" font-weight="600" fill="#57606a">Reporting path: existing dbt batch</text>
+<path d="M140 164 L180 164" fill="none" stroke="#8a8f98" stroke-width="1.25" marker-end="url(#arrow-main)"/>
+<path d="M296 164 L336 164" fill="none" stroke="#8a8f98" stroke-width="1.25" marker-end="url(#arrow-main)"/>
+<path d="M452 164 L524 164" fill="none" stroke="#8a8f98" stroke-width="1.25" marker-end="url(#arrow-main)"/>
+<text x="488" y="156" text-anchor="middle" font-size="11" fill="#57606a">stream</text>
+<text x="488" y="143" text-anchor="middle" font-size="11" fill="#57606a">ingest</text>
+<path d="M640 164 L736 164" fill="none" stroke="#2f6fde" stroke-width="1.75" marker-end="url(#arrow-focus)"/>
+<text x="688" y="156" text-anchor="middle" font-size="11" fill="#57606a">stream</text>
+<text x="688" y="143" text-anchor="middle" font-size="11" fill="#57606a">aggregate</text>
+<path d="M852 164 L924 164" fill="none" stroke="#2f6fde" stroke-width="1.75" marker-end="url(#arrow-focus)"/>
+<text x="888" y="156" text-anchor="middle" font-size="11" fill="#57606a">sync</text>
+<text x="888" y="143" text-anchor="middle" font-size="11" fill="#57606a">built-in</text>
+<path d="M1040 164 L1080 164" fill="none" stroke="#2f6fde" stroke-width="1.75" marker-end="url(#arrow-focus)"/>
+<path d="M1196 164 L1236 164" fill="none" stroke="#2f6fde" stroke-width="1.75" marker-end="url(#arrow-focus)"/>
+<path d="M582 212 L582 336 L736 336" fill="none" stroke="#b6bac1" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"/>
+<text x="659" y="328" text-anchor="middle" font-size="11" fill="#57606a">dbt batch</text>
+<path d="M852 336 L924 336" fill="none" stroke="#b6bac1" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"/>
+<rect x="24" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#8a8f98" stroke-width="1.25"/>
+<g transform="translate(68.0 130) scale(1.1667)" fill="none" stroke="#c25a14" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1"/></g>
+<text x="82" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Web and apps</text>
+<text x="82" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">CloudEvents</text>
+<rect x="180" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#8a8f98" stroke-width="1.25"/>
+<g transform="translate(224.0 130) scale(1.1667)" fill="none" stroke="#7c5cc4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7.2 12h9.6M7 11l10-5M7 13l10 5"/></g>
+<text x="238" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Event Grid</text>
+<text x="238" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">routes events</text>
+<rect x="336" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#8a8f98" stroke-width="1.25"/>
+<g transform="translate(380.0 130) scale(1.1667)" fill="none" stroke="#7c5cc4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h8M2 12h8M2 17h8"/><rect x="12" y="4" width="10" height="16" rx="2"/><path d="M15 9h4M15 12h4M15 15h4"/></g>
+<text x="394" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Event Hubs</text>
+<text x="394" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">7-day retention</text>
+<rect x="524" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#8a8f98" stroke-width="1.25"/>
+<g transform="translate(568.0 130) scale(1.1667)" fill="none" stroke="#0e8a83" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="582" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Raw</text>
+<text x="582" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">Delta append-only</text>
+<rect x="736" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#2f6fde" stroke-width="1.5"/>
+<g transform="translate(780.0 130) scale(1.1667)" fill="none" stroke="#0e8a83" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M9 18v-4M12 18v-7M15 18v-5"/></g>
+<text x="794" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Aggregated</text>
+<text x="794" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">hourly, CDF on</text>
+<rect x="924" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#2f6fde" stroke-width="1.5"/>
+<g transform="translate(968.0 130) scale(1.1667)" fill="none" stroke="#2f6fde" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M13 9l-3 5h4l-3 5"/></g>
+<text x="982" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Lakebase</text>
+<text x="982" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">synced table</text>
+<rect x="1080" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#2f6fde" stroke-width="1.5"/>
+<g transform="translate(1124.0 130) scale(1.1667)" fill="none" stroke="#2f6fde" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4C6 4 5 5 5 7v2c0 1.5-1 3-2.5 3C4 12 5 13.5 5 15v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2.5 3-1.5 0-2.5 1.5-2.5 3v2c0 2-1 3-3 3"/><path d="M10 12h4"/></g>
+<text x="1138" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Data API</text>
+<text x="1138" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">/v1, data team</text>
+<rect x="1236" y="116" width="116" height="96" rx="10" fill="#ffffff" stroke="#2f6fde" stroke-width="1.5"/>
+<g transform="translate(1280.0 130) scale(1.1667)" fill="none" stroke="#c25a14" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20"/><circle cx="12" cy="13" r="2.2"/><path d="M8 19c.8-2 2.3-3 4-3s3.2 1 4 3"/></g>
+<text x="1294" y="180" text-anchor="middle" font-weight="600" fill="#1f2328">Dealer portal</text>
+<text x="1294" y="197" text-anchor="middle" font-size="11.5" fill="#57606a">feature team</text>
+<rect x="736" y="288" width="116" height="96" rx="10" fill="#ffffff" stroke="#b6bac1" stroke-width="1.25" stroke-dasharray="5 4"/>
+<g transform="translate(780.0 302) scale(1.1667)" fill="none" stroke="#8a8f98" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
+<text x="794" y="352" text-anchor="middle" font-weight="600" fill="#57606a">Silver, gold</text>
+<text x="794" y="369" text-anchor="middle" font-size="11.5" fill="#57606a">reporting models</text>
+<rect x="924" y="288" width="116" height="96" rx="10" fill="#ffffff" stroke="#b6bac1" stroke-width="1.25" stroke-dasharray="5 4"/>
+<g transform="translate(968.0 302) scale(1.1667)" fill="none" stroke="#8a8f98" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="7"/><rect x="10.5" y="7" width="3" height="12"/><rect x="16" y="3" width="3" height="16"/></g>
+<text x="982" y="352" text-anchor="middle" font-weight="600" fill="#57606a">Power BI</text>
+<text x="982" y="369" text-anchor="middle" font-size="11.5" fill="#57606a">analytics teams</text>
+<rect x="24" y="428" width="10" height="10" rx="2" fill="#c25a14"/>
+<text x="40" y="437" font-size="11.5" fill="#57606a">Apps</text>
+<rect x="120" y="428" width="10" height="10" rx="2" fill="#7c5cc4"/>
+<text x="136" y="437" font-size="11.5" fill="#57606a">Messaging</text>
+<rect x="216" y="428" width="10" height="10" rx="2" fill="#0e8a83"/>
+<text x="232" y="437" font-size="11.5" fill="#57606a">Storage</text>
+<rect x="312" y="428" width="10" height="10" rx="2" fill="#2f6fde"/>
+<text x="328" y="437" font-size="11.5" fill="#57606a">Serving</text>
+<text x="24" y="466" font-size="11.5" fill="#57606a">Data team owns everything up to and including the Data API; the feature team owns the portal. Later: the dbt similar-cars benchmark syncs to Lakebase daily.</text>
+</svg>
