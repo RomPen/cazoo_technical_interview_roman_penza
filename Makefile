@@ -1,4 +1,4 @@
-.PHONY: help sync test lint format typecheck check pipeline dashboard \
+.PHONY: help sync test integration lint format typecheck check pipeline dashboard \
 	docker-build docker-pipeline docker-dashboard
 
 .DEFAULT_GOAL := help
@@ -35,8 +35,12 @@ docker-pipeline: docker-build ## Run the pipeline in Docker (accepts ARGS too)
 docker-dashboard: docker-build ## Serve the dashboard from Docker at http://localhost:8501
 	docker run --rm -p 8501:8501 $(DATA_MOUNT) $(IMAGE) dashboard
 
-test: ## Run pytest
+test: ## Run pytest (unit tests; no network needed)
 	$(UV) run pytest
+
+# -rs prints the reason when the test is skipped (no data file, or KNMI unreachable).
+integration: ## Run the pipeline on the real data and compare with KNMI's website
+	$(UV) run pytest -m integration -rs
 
 lint: ## Check linting and formatting
 	$(UV) run ruff check .

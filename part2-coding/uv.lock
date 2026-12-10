@@ -259,6 +259,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "certifi" },
     { name = "ipykernel" },
     { name = "mypy" },
     { name = "pytest" },
@@ -273,6 +274,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "certifi", specifier = ">=2026.11.20" },
     { name = "ipykernel", specifier = ">=7.4.0" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=9.2.0" },

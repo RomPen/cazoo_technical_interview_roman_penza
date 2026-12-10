@@ -107,7 +107,21 @@ builds the Docker image and checks it can start Spark.
 | `test_io.py` | Each validation rule, CSV output |
 | `test_cli.py` | End-to-end run on a small generated Parquet file |
 | `test_dashboard.py` | Dashboard renders its metrics, and asks for a pipeline run when there is no output |
-| `test_knmi_reference.py` | Results on the real file match KNMI's published lists (skipped when the file is absent, as in CI) |
+| `test_knmi_reference.py` | Results on the real file match a saved copy of KNMI's lists (skipped when the file is absent, as in CI) |
+| `test_knmi_site.py` | Parsing KNMI's list pages: Dutch dates, header rows, and failing loudly if the layout changes |
+| `integration/test_pipeline_against_knmi.py` | The whole pipeline on the real file, its CSVs compared with KNMI's live website |
+
+### Integration test
+
+```sh
+make integration
+```
+
+Runs the full pipeline on `data/knmi.parquet`, downloads KNMI's current heatwave and coldwave
+lists, and compares every wave that lies within the data's date range. It needs the data file and
+internet access, so it is excluded from `make test` and CI. If either is missing it is skipped
+with a warning that says why. HTTPS is verified against `certifi`'s certificate bundle, so it
+works even where Python has no system certificates set up (such as the python.org macOS installer).
 
 ## Running it at scale on Databricks
 

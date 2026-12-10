@@ -21,6 +21,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "certifi>=2026.11.20",
     "ipykernel>=7.4.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
@@ -39,6 +40,12 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Integration tests need the data file and internet access, so they only run on request:
+# `make integration` (pytest -m integration). The last -m given wins.
+addopts = "-m 'not integration'"
+markers = [
+    "integration: runs the full pipeline on real data and compares with KNMI's website",
+]
 
 [tool.mypy]
 files = ["src", "tests"]
