@@ -14,12 +14,16 @@ Two parts, in two folders:
 See [`part2-coding/README.md`](part2-coding/README.md). In short, from the repo root:
 
 ```sh
-make sync        # install dependencies
-make test        # run tests
-make lint        # check linting and formatting
-make format      # apply lint fixes and formatting
-make typecheck   # type check with mypy
-make check       # lint, type check and test
+make sync              # install dependencies
+make pipeline          # find heatwaves and coldwaves, write CSVs to part2-coding/data/output/
+make dashboard         # serve the results at http://localhost:8501
+make docker-pipeline   # the same pipeline in Docker
+make docker-dashboard  # the same dashboard in Docker
+make test              # run tests
+make lint              # check linting and formatting
+make format            # apply lint fixes and formatting
+make typecheck         # type check with mypy
+make check             # lint, type check and test
 ```
 
 The `Makefile` runs each command inside `part2-coding/`, which is its own uv project.
