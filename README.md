@@ -14,6 +14,7 @@ Two parts, in two folders:
 See [`part2-coding/README.md`](part2-coding/README.md). In short, from the repo root:
 
 ```sh
+make                   # list all commands (same as make help)
 make sync              # install dependencies
 make pipeline          # find heatwaves and coldwaves, write CSVs to part2-coding/data/output/
 make dashboard         # serve the results at http://localhost:8501
