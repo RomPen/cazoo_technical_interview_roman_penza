@@ -21,3 +21,26 @@ jobs:
       - run: uv --directory part2-coding sync --locked
 
       - run: make check
+
+  part2-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: part2-coding
+          tags: heatwaves
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # The KNMI file is not in git, so check the image can start Spark on Java and the
+      # command is installed, rather than running the full pipeline.
+      - name: Smoke test
+        run: |
+          docker run --rm heatwaves pipeline --help
+          docker run --rm heatwaves python -c "from heatwaves.cli import build_spark; s = build_spark(); assert s.range(3).count() == 3; s.stop()"

@@ -6,13 +6,14 @@ readme = "README.md"
 authors = [
     { name = "Roman Penza", email = "penza.roman.97@gmail.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "pyspark>=4",
+    "streamlit>=1.68.0",
 ]
 
 [project.scripts]
-heatwaves = "heatwaves:main"
+heatwaves = "heatwaves.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.16,<0.12.0"]
@@ -20,11 +21,16 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "certifi>=2026.11.20",
     "ipykernel>=7.4.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.uv]
+# Streamlit pulls in pandas; PySpark 4 warns that it does not yet fully support pandas 3.
+constraint-dependencies = ["pandas<3"]
 
 [tool.ruff]
 line-length = 100
@@ -34,6 +40,12 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Integration tests need the data file and internet access, so they only run on request:
+# `make integration` (pytest -m integration). The last -m given wins.
+addopts = "-m 'not integration'"
+markers = [
+    "integration: runs the full pipeline on real data and compares with KNMI's website",
+]
 
 [tool.mypy]
 files = ["src", "tests"]
