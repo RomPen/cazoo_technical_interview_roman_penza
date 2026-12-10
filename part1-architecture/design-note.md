@@ -86,8 +86,11 @@ feature team is paged for portal errors.
 ## Security, CI/CD, testing and IaC
 
 Jobs run as service principals with least-privilege Unity Catalog grants. The feature team's backend calls
-the API with a Microsoft Entra ID token; the browser never calls it directly. Private endpoints cover Event
-Hubs, ADLS, Lakebase and the API. [Terraform](https://learn.microsoft.com/en-us/azure/databricks/dev-tools/terraform/)
+the API with a Microsoft Entra ID token; the browser never calls it directly. The API connects to Lakebase
+as its own service principal using [hourly OAuth tokens](https://learn.microsoft.com/en-us/azure/databricks/oltp/projects/authentication),
+with a read-only Postgres role on the read model. The pool refreshes tokens for new connections, and the
+client secret sits in Key Vault, read via the Container App's managed identity. The API filters every query
+by the caller's dealer ID. Private endpoints cover Event Hubs, ADLS, Lakebase and the API. [Terraform](https://learn.microsoft.com/en-us/azure/databricks/dev-tools/terraform/)
 provisions the infrastructure and [Asset Bundles](https://learn.microsoft.com/en-us/azure/databricks/dev-tools/bundles/)
 deploy the jobs, through Azure DevOps with an approval gate. Tests cover the aggregation logic with small
 DataFrames, an end-to-end run from a dev Event Hub to the API, and the OpenAPI contract in both teams' pipelines.
