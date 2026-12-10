@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Roman Penza", email = "penza.roman.97@gmail.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "pyspark>=4",
 ]
