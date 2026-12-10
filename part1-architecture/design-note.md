@@ -94,15 +94,18 @@ DataFrames, an end-to-end run from a dev Event Hub to the API, and the OpenAPI c
 
 ## Cost
 
-About £1,200 a month before Lakebase. These are UK South list prices from the
-[Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices).
+About £1,600 a month, an estimate from UK South list prices in the
+[Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices)
+and Databricks' [DBU rates by SKU](https://learn.microsoft.com/en-us/azure/databricks/resources/pricing).
 
 | Component | Monthly |
 |---|---|
 | Stream cluster for both jobs, 3 × D4ds v5 (assumes 1 DBU/h per VM) | ~£940 |
+| Continuous Lakebase sync, a serverless pipeline (assumes ~1 DBU/h at £0.38) | ~£280 |
 | Data API on Container Apps, 2 replicas | ~£160 |
+| Lakebase compute, 2 CU with one HA secondary: 2,920 CU-h × 0.213 DBU × £0.23 | ~£140 |
 | Event Hubs Standard, 2 throughput units | ~£50–100 |
-| Lakebase compute and continuous sync ([pricing](https://www.databricks.com/product/pricing/lakebase)) | To confirm |
+| Lakebase storage, a few GB at 15 DSU per GB-month | < £10 |
 
 Freshness is the cost lever: triggered sync and 15-minute streams would roughly halve compute.
 
